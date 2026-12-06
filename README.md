@@ -5,7 +5,7 @@
 ![Named Symbols](https://img.shields.io/badge/named%20symbols-187-purple?style=flat-square)
 ![ROM Rebuild](https://img.shields.io/badge/ROM%20rebuild-byte--identical-brightgreen?style=flat-square)
 
-Matching decompilation of `Bruce Lee - Return of the Legend (USA).gba`
+Matching decompilation of `Bruce Lee - Return of the Legend (USA)`
 (8 MiB, title `BRUCE LEE`, game code `ALEE`).
 
 The cartridge builds **byte for byte** from this tree. The original compiler is
