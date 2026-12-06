@@ -4,7 +4,6 @@
 ![Byte-Matched](https://img.shields.io/badge/byte--matched-9.88%25%20(175%2F1771)-blue?style=flat-square)
 ![Named Symbols](https://img.shields.io/badge/named%20symbols-187-purple?style=flat-square)
 ![ROM Rebuild](https://img.shields.io/badge/ROM%20rebuild-byte--identical-brightgreen?style=flat-square)
-[![Native PC Port](https://img.shields.io/badge/native%20PC%20port-SDL3%20%2B%20OpenGL-informational?style=flat-square)](https://github.com/Subarasheese/brotl-decomp/tree/native-port)
 
 Matching decompilation of `Bruce Lee - Return of the Legend (USA).gba`
 (8 MiB, title `BRUCE LEE`, game code `ALEE`).
