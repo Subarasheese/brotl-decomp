@@ -6,7 +6,7 @@
 ![ROM Rebuild](https://img.shields.io/badge/ROM%20rebuild-byte--identical-brightgreen?style=flat-square)
 [![Native PC Port](https://img.shields.io/badge/native%20PC%20port-SDL3%20%2B%20OpenGL-informational?style=flat-square)](https://github.com/Subarasheese/brotl-decomp/tree/native-port)
 
-Matching decompilation of `Bruce Lee - Return of the Legend (USA).gba`
+Matching decompilation of `Bruce Lee - Return of the Legend (USA)`
 (8 MiB, title `BRUCE LEE`, game code `ALEE`).
 
 The cartridge builds **byte for byte** from this tree. The original compiler is
