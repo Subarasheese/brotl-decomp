@@ -3,6 +3,7 @@ baserom.gba
 *.gba
 *.sav
 build/
+port/gen/
 toolchain/
 *.o
 *.elf
