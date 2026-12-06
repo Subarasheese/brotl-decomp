@@ -1,0 +1,14 @@
+{
+  "base": "0x08000000",
+  "total": 1771,
+  "thumb": 1722,
+  "arm": 41,
+  "verified": 163,
+  "library": 8,
+  "candidates": {
+    "thumb_prologues": 7880,
+    "thumb_bl_targets": 12934,
+    "arm_prologues": 13,
+    "arm_bl_targets": 13074
+  }
+}

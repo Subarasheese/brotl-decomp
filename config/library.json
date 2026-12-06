@@ -1,0 +1,77 @@
+{
+  "base": "0x08000000",
+  "matches": [
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "mlock.o",
+      "addr": "0x08000DC4",
+      "size": 8,
+      "trim": 0,
+      "score": 8
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "errno.o",
+      "addr": "0x0800B3DC",
+      "size": 12,
+      "trim": 0,
+      "score": 8
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "fscanf.o",
+      "addr": "0x0801EE9C",
+      "size": 20,
+      "trim": 0,
+      "score": 16
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_call_via_rX.o",
+      "addr": "0x08024CEC",
+      "size": 60,
+      "trim": 0,
+      "score": 60
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_udivdi3.o",
+      "addr": "0x08024D28",
+      "size": 984,
+      "trim": 0,
+      "score": 904
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libgcc.a",
+      "member": "_umodsi3.o",
+      "addr": "0x08025100",
+      "size": 192,
+      "trim": 0,
+      "score": 188
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "memcpy.o",
+      "addr": "0x080251C4",
+      "size": 96,
+      "trim": 0,
+      "score": 96
+    },
+    {
+      "compiler": "agbcc",
+      "archive": "libc.a",
+      "member": "memset.o",
+      "addr": "0x08025224",
+      "size": 84,
+      "trim": 0,
+      "score": 84
+    }
+  ]
+}

@@ -1,0 +1,1289 @@
+{
+  "functions": {
+    "0x03000000": {
+      "name": "Irq_Dispatch",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM master IRQ dispatcher; scans REG_IE & REG_IF and tail-calls g_irqHandlers[i]."
+    },
+    "0x03000294": {
+      "name": "Dma3_BlitTileRowsArm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM DMA3 row transfer loop (veneer 0x0800018C); loops over row count at [r0+0x12] writing REG_DMA3SAD/DAD/CNT."
+    },
+    "0x0300034C": {
+      "name": "Decomp_StreamA_Arm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM byte-stream decompressor A (veneer 0x08000198)."
+    },
+    "0x030004A0": {
+      "name": "Decomp_StreamB_Arm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM byte-stream decompressor B (veneer 0x0800019C)."
+    },
+    "0x030005E8": {
+      "name": "Buffer_CopyWordsAndBytesArm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM word-and-trailing-byte buffer copy (veneer 0x080001A8)."
+    },
+    "0x0300065C": {
+      "name": "Sprite_BuildOamArm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM 5-argument OAM/sprite builder (veneer 0x080001B0)."
+    },
+    "0x03000A3C": {
+      "name": "Math_SqrtArm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM integer square root (called via Thumb veneer 0x08000220)."
+    },
+    "0x03000B0C": {
+      "name": "Math_DivModArm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM signed 32-bit division/modulo; returns quotient in r0 and remainder in r1 (veneer 0x08000236)."
+    },
+    "0x03000B1C": {
+      "name": "Math_DivModArmEntry",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "Alternate entry into Math_DivModArm (veneer 0x0800022E)."
+    },
+    "0x03000CBC": {
+      "name": "strlen_arm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM word-accelerated strlen using 0xFEFEFEFF/0x80808080 NUL test (veneer 0x08000208)."
+    },
+    "0x03000D14": {
+      "name": "strcpy_arm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM word-accelerated strcpy (veneer 0x0800020C)."
+    },
+    "0x03000D64": {
+      "name": "strncpy_arm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM word-accelerated strncpy (veneer 0x08000210)."
+    },
+    "0x03000E40": {
+      "name": "strcat_arm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM word-accelerated strcat (veneer 0x08000214)."
+    },
+    "0x03000EE4": {
+      "name": "strcmp_arm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM word-accelerated strcmp (veneer 0x08000218)."
+    },
+    "0x03000F60": {
+      "name": "itoa_arm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "IWRAM ARM signed integer-to-ASCII formatter calling Math_DivModArm (veneer 0x0800021C)."
+    },
+    "0x0800041C": {
+      "name": "Gfx_LoadAssetAndTransfer",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Decompresses asset via Gfx_DecompressAsset (0x0800273C), waits VBlank, and DMA3-transfers the result."
+    },
+    "0x08000698": {
+      "name": "UIContainer_AddChild",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Invokes child->OnAttach(this) via UIElementBase vtable slot +0x08 and appends child to this->children[this->count++]."
+    },
+    "0x080008B0": {
+      "name": "State_ResetArrays",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Zeroes two word arrays (8 words + 2 words) in a state object and returns this."
+    },
+    "0x080009C8": {
+      "name": "State_SetValueIfChanged",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "If newVal != obj->cur, copies obj->cur to obj->prev, stores newVal, and sets obj->dirty = 2."
+    },
+    "0x08000A08": {
+      "name": "LevelSkipMenu_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Initializes the debug Level Skip menu (string IDs 0x3F..0x41: level skip, next section, next level, back)."
+    },
+    "0x08001514": {
+      "name": "Input_PollKeys",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Reads REG_KEYINPUT (0x04000130), updates g_keysHeld (0x0200015C) and g_keysPressed (0x02000160)."
+    },
+    "0x08001544": {
+      "name": "Input_ClearPressedKeys",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Clears g_keysPressed (0x02000160) to 0."
+    },
+    "0x08001550": {
+      "name": "FixedQ8_DistSq",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Computes ((dx * dx + dy * dy) << 8) in Q8 fixed-point."
+    },
+    "0x08001568": {
+      "name": "Math_ApproxOctagonalDist",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns max(|dx|, |dy|) + min(|dx|, |dy|) / 2 using branchless abs."
+    },
+    "0x0800159C": {
+      "name": "FixedQ8_Sqrt",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Calls Bios_Sqrt (0x08024838) and scales result to Q8 fixed-point."
+    },
+    "0x080015C0": {
+      "name": "FixedQ8_Div32",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Computes (a << 8) / b via Math_DivModArm (0x08000236)."
+    },
+    "0x080015CC": {
+      "name": "FixedQ8_Mul32",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Computes (a * b) >> 8 for 32-bit Q8 fixed-point values."
+    },
+    "0x080015D4": {
+      "name": "FixedQ8_Reciprocal16",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Computes (s16)(0x10000 / (s16)a) via Math_DivModArm."
+    },
+    "0x080015EC": {
+      "name": "FixedQ8_Div16",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Computes (s16)(((s16)a << 8) / (s16)b) via Math_DivModArm."
+    },
+    "0x08001604": {
+      "name": "FixedQ8_Mul",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns (s16)((a * b) >> 8)."
+    },
+    "0x08001614": {
+      "name": "Palette_FadeStep",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Fades RGB555 palette entries channel-by-channel (5-bit R/G/B bitfields) toward target brightness."
+    },
+    "0x0800191C": {
+      "name": "Rect_StrictlyContainsRect",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns 1 iff Rect a strictly contains Rect b on both axes (58 B byte-matched)."
+    },
+    "0x08001958": {
+      "name": "Rect_ContainsPoint",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns 1 iff Point is within [x, x+w) x [y, y+h) of Rect (50 B byte-matched)."
+    },
+    "0x0800198C": {
+      "name": "Rect_OverlapsY",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns 1 iff Rect a and Rect b overlap on the Y axis (34 B byte-matched)."
+    },
+    "0x080019B0": {
+      "name": "Rect_OverlapsX",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns 1 iff Rect a and Rect b overlap on the X axis (34 B byte-matched)."
+    },
+    "0x080019D4": {
+      "name": "Rect_Overlaps",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns 1 iff Rect a and Rect b overlap on both X and Y axes (2D AABB intersection)."
+    },
+    "0x080022AC": {
+      "name": "MainMenu_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Builds the main menu items; adds Gallery (string ID 0x0B) when g_saveProfile unlock bit 0x80 is set."
+    },
+    "0x080023DC": {
+      "name": "Menu_OnUp",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Moves menu selection up and forwards 'u' to CheatManager_PushKey (0x08004658)."
+    },
+    "0x08002454": {
+      "name": "Menu_OnDown",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Moves menu selection down and forwards 'd' to CheatManager_PushKey (0x08004658)."
+    },
+    "0x0800250C": {
+      "name": "Menu_OnRight",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Handles menu Right input and forwards 'r' to CheatManager_PushKey (0x08004658)."
+    },
+    "0x08002544": {
+      "name": "Menu_OnLeft",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Handles menu Left input and forwards 'l' to CheatManager_PushKey (0x08004658)."
+    },
+    "0x08002684": {
+      "name": "main",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Top-level noreturn game main loop; initializes FramePacer and drives per-frame engine updates."
+    },
+    "0x0800273C": {
+      "name": "Gfx_DecompressAsset",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Dispatches asset header compression type: 0=DMA3 copy, 1=LZ77 (VRAM/WRAM), 3=RL (VRAM/WRAM)."
+    },
+    "0x0800292C": {
+      "name": "Gfx_FlushBlendRegs",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Copies buffered BLDCNT/BLDALPHA and 5-bit BLDY from g_blendRegsBuffer (0x02000564) to 0x04000050..0x04000054."
+    },
+    "0x08002948": {
+      "name": "StringTable_Get",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns ROM string pointer from the 1-based string table at 0x08028940 (g_stringTable)."
+    },
+    "0x08002D7C": {
+      "name": "ModeMenuItem_OnSelect",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Stores selected game mode (0=Normal, 1=Easy, 2=Director's Cut, 3=Time Challenge) in g_saveProfile->mode (+0x10)."
+    },
+    "0x08002DB4": {
+      "name": "ModeMenuItem_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Initializes a Select Mode menu item; enables Director's Cut if g_saveProfile bit 0x01 is set and Time Challenge if bit 0x02 is set."
+    },
+    "0x08002ED4": {
+      "name": "ResetMemoryDialog_DrawWarning",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Draws the 3-line reset memory warning text (string IDs 0x3C..0x3E) via StringTable_Get."
+    },
+    "0x080036E8": {
+      "name": "OutfitMenuItem_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Initializes a Select Outfit menu item; checks g_saveProfile unlock bits 0x04..0x40 (Classic, Fury, Bruce '73, Dragon, Gold)."
+    },
+    "0x0800379C": {
+      "name": "OutfitMenuItem_OnSelect",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Stores selected outfit ID in g_saveProfile->outfit (+0x14) and closes the outfit selection menu."
+    },
+    "0x08003A58": {
+      "name": "System_EnterSleepMode",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Sets DISPCNT forced-blank, waits 4 VBlanks, configures REG_KEYCNT wake buttons, and calls Bios_Stop (svc #3)."
+    },
+    "0x08004354": {
+      "name": "CheatManager_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Initializes CheatManager ring buffer, clears cheat flags/enemy overrides, and registers all 12 cheat code strings from g_cheatCodeStrings (0x08028C98..0x08028D00)."
+    },
+    "0x08004444": {
+      "name": "CheatManager_GetEnemyOverride",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns a random enemy archetype (tables 0x08028D08/0x08028D28) if Random Enemies (cheat 10) is active, or the active Enemy Swap override (cheats 2/3/4)."
+    },
+    "0x080044E0": {
+      "name": "CheatManager_EvaluateAndApply",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Reconstructs the 7-byte circular input buffer, compares against the 12 registered cheat codes via strcmp_arm, plays confirmation SFX, and dispatches cheat IDs 1..12."
+    },
+    "0x08004658": {
+      "name": "CheatManager_PushKey",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Polls Input_PollKeys; while L shoulder (0x0200 in g_keysHeld) is held, appends key char to the 7-byte cheat ring buffer and calls CheatManager_EvaluateAndApply."
+    },
+    "0x080046A0": {
+      "name": "CheatManager_RegisterCode",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Copies a 7-char cheat string into this->entries[id].code via strcpy_arm and stores cheat ID."
+    },
+    "0x080046C4": {
+      "name": "CheatManager_GetRandomEnemy",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Selects a random enemy archetype pointer from the 19-entry table at 0x08028D28."
+    },
+    "0x08004738": {
+      "name": "CheatManager_IsCheatActive",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Queries boolean cheat flags: ID 1 = Infinite Weapon Durability (+0x15), ID 10 = Random Enemies (+0x16), ID 11 = Invincibility (+0x17)."
+    },
+    "0x08004964": {
+      "name": "DmaQueue_Enqueue",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Appends a 4-word DMA transfer descriptor (r1, r2, r3, arg5) to queue->entries[queue->count++] if under capacity."
+    },
+    "0x08006AE8": {
+      "name": "Sprite_PlayAnim",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Sets sprite animation ID and playback mode, resets frame timer/index, and clears finished flag at *(u8*)sprite."
+    },
+    "0x080094AC": {
+      "name": "Dma3_TransferStrided",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Writes REG_DMA3SAD/DAD/CNT (0x040000D4..0x040000DC) for 32-bit transfer and reads back CNT."
+    },
+    "0x0800A514": {
+      "name": "Sound_PlaySfx",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Plays a sound effect through g_soundManager (0x020000E8) with volume/pitch parameter."
+    },
+    "0x0800A6B0": {
+      "name": "Irq_DisableVCountAndHBlank",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Disables VCount/HBlank interrupt bits in REG_IE and REG_DISPSTAT with REG_IME guarded."
+    },
+    "0x0800A6FC": {
+      "name": "Irq_EnableVCountAndHBlank",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Companion to 0x0800A6B0; updates VCount/HBlank interrupt bits in REG_IE and REG_DISPSTAT."
+    },
+    "0x0800AEB8": {
+      "name": "Input_KeyMaskToAscii",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Maps single-bit GBA button mask (A/B/L/R/Up/Down/Left/Right) to ASCII character ('A','B','L','R','^','V','<','>')."
+    },
+    "0x0800B25C": {
+      "name": "Font_MeasureTextHeight",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Counts '\\n' characters in string and multiplies line count by font->lineHeight (*(int*)(font + 0x110))."
+    },
+    "0x0800BE14": {
+      "name": "Character_ApplyAttackHit",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Validates wall occlusion, invokes defender OnTakeDamage (vtable +0x60), and marks attacker alreadyHit bit (0x08)."
+    },
+    "0x0800C68C": {
+      "name": "Character_DispatchHitboxAgainstLists",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Iterates target EntityList array at this+0x28 (count +0x2C) and dispatches collisions via EntityList_DispatchCollisions."
+    },
+    "0x0800C6B8": {
+      "name": "Character_CheckActiveAttackHitboxes",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Queries character bounding box via vtable +0x30 and calls Character_DispatchHitboxAgainstLists."
+    },
+    "0x0800C80C": {
+      "name": "Character_TestHitboxOverlap",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Queries character bounding box via vtable +0x30 and tests overlap against another entity via 0x0800C7D4."
+    },
+    "0x0800CDFC": {
+      "name": "Character_CheckCollision",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "BaseCharacter vtable +0x50: dispatches melee vs. special/projectile collision check based on flags bit 0x04."
+    },
+    "0x0800CE28": {
+      "name": "Character_UpdateAttackHitboxes",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Dispatches active attack hitbox checks (Character_CheckActiveAttackHitboxes vs. 0x0800CDB0) based on flags bit 0x04."
+    },
+    "0x0800CE48": {
+      "name": "Entity_GetWorldBounds",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Computes world-space 16-byte Rect from entity sprite frame bounds (+0x5C->+0x28+0x0C) into outRect."
+    },
+    "0x0800CE74": {
+      "name": "Entity_AddCenterOffset",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Reads entity bounds via EntityBase vtable slot +0x38 and adds Q8 center offsets (x<<8)+(w<<7), (y<<8)+(h<<7) to outVec."
+    },
+    "0x0800CEEC": {
+      "name": "Entity_IsOnScreen",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Checks visibility flag (+0x11 & 1), computes Entity_GetWorldBounds, and tests Rect_Overlaps against g_cameraViewportRect (0x02000100)."
+    },
+    "0x0800CFA4": {
+      "name": "Character_LoadSpriteBank",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Binds a sprite bank pointer and sprite group index to this->sprite."
+    },
+    "0x0800D7A4": {
+      "name": "Character_Update",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "BaseCharacter vtable +0x20: registers active character in entity list at 0x02000090 and runs base tick (0x0800CAC0)."
+    },
+    "0x0800DA64": {
+      "name": "Player_IsInvincible",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns 1 if player invincibility timer > g_frameCounter or CheatManager_IsCheatActive(11) is active."
+    },
+    "0x0800DB84": {
+      "name": "BaseCharacter_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Constructor for BaseCharacter (vtable 0x087C1BE8); binds sprite descriptor and initializes base fields."
+    },
+    "0x0800DBCC": {
+      "name": "Player_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Constructor for Player (vtable 0x087C1CE0); loads Bruce sprite 0x0802D430, applies outfit palette, sets player faction bit 0x02."
+    },
+    "0x0800DD38": {
+      "name": "Player_OnFrameTick",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Player vtable +0x78: per-frame player update handling invincibility flash, death check, and state-machine tick."
+    },
+    "0x0800E064": {
+      "name": "Player_ProcessInput",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Player vtable +0x80: dispatches player input/movement/combat handlers across states 0..0x1D."
+    },
+    "0x0800E784": {
+      "name": "Player_GetOutfitPaletteId",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Maps g_saveProfile->outfit (0..4) to Bruce Lee palette animation IDs (0x66, 0x67, 0x68, 0x65, 0x6A)."
+    },
+    "0x08011308": {
+      "name": "Player_OnTakeDamage",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Player vtable +0x60: handles incoming hit types, invincibility check (Player_IsInvincible), damage, and game-over trigger."
+    },
+    "0x080123E4": {
+      "name": "Player_OnAttackHit",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Player vtable +0x58: decrements weapon durability unless CheatManager_IsCheatActive(1) and handles hit impact."
+    },
+    "0x080127E8": {
+      "name": "Player_SetAnim",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Stores active player animation ID at this+0xB0 and triggers animation playback via 0x0800E658."
+    },
+    "0x08012C8C": {
+      "name": "Enemy_SetAnimBySlot",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Maps logical enemy/boss animation slot (0..13) through archetype->animTable (+0x0C) and calls Sprite_PlayAnim."
+    },
+    "0x08012DF8": {
+      "name": "Enemy_SetVerticalMotionPreset",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Applies a vertical motion preset from 0x0802D6A8 to this->motion + 0x10 via MotionAxis_Configure."
+    },
+    "0x08013010": {
+      "name": "Enemy_SetAttackDamage",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Scales attack damage by difficulty multiplier table (0x0802D708) and stores u16 damage at this+0x08."
+    },
+    "0x08013DB8": {
+      "name": "Enemy_StartAttack",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Executes a 0x44-byte enemy/boss attack descriptor: damage, hit flags, knockback, SFX, lunge/jump velocity, and Sprite_PlayAnim."
+    },
+    "0x08013F74": {
+      "name": "Enemy_OnAttackHit",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Enemy/Boss vtable +0x58: validates distance/height and applies hit via Character_ApplyAttackHit."
+    },
+    "0x08013FF8": {
+      "name": "Enemy_UpdateAttackHitboxes",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Enemy/Boss vtable +0x70: runs contact/attack hitbox checks against 0x02000084 and calls Character_UpdateAttackHitboxes."
+    },
+    "0x080140D8": {
+      "name": "Enemy_TickAirborne",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Updates airborne enemy/boss state and transitions back to idle upon landing."
+    },
+    "0x08014264": {
+      "name": "Enemy_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Constructor for Enemy/Boss (vtable 0x087C1DD8); applies CheatManager_GetEnemyOverride, binds sprite/palette/HP/motion."
+    },
+    "0x08014470": {
+      "name": "Enemy_Update",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Enemy/Boss vtable +0x20: renders overhead enemy health bar when recently damaged and chains to Character_Update."
+    },
+    "0x08014510": {
+      "name": "Enemy_OnFrameTick",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Enemy/Boss vtable +0x78: handles death SFX, periodic boss taunt SFX, and AI state-machine tick."
+    },
+    "0x080148F0": {
+      "name": "Enemy_ProcessAI",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Enemy/Boss vtable +0x80: dispatches enemy/boss AI state machine (states 0..11)."
+    },
+    "0x08014BF8": {
+      "name": "EnemyArchetypes_GlobalInit",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "C++ global constructor in __CTOR_LIST__ initializing all enemy and 7 boss archetype/moveset structs in EWRAM."
+    },
+    "0x080189C0": {
+      "name": "Enemy_MoveForward",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Applies forward walk/run velocity from archetype+0x1C via MotionAxis_Configure and sets walk anim."
+    },
+    "0x08018A04": {
+      "name": "Enemy_MoveBackward",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Applies backward walk velocity from archetype+0x1C via MotionAxis_Configure and sets reverse walk anim."
+    },
+    "0x08018A78": {
+      "name": "Enemy_DropDown",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Initiates downward drop/fall motion and sets airborne animation."
+    },
+    "0x08018B00": {
+      "name": "Enemy_Jump",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Applies horizontal and vertical jump velocities from archetype+0x28..0x3C via MotionAxis_Configure and sets jump anim."
+    },
+    "0x08018BF0": {
+      "name": "Enemy_TickJump",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Updates mid-air enemy/boss jump physics and resets to idle on landing."
+    },
+    "0x08018E94": {
+      "name": "Entity_CheckAABBOverlap",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Calls EntityBase::GetBoundingBox (vtable +0x30) on both entities and computes axis-aligned overlap distances."
+    },
+    "0x08018FF8": {
+      "name": "ActorEntity_Destroy",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Destructor for ActorEntity (vtable 0x087C1EA0 at +0x50): deletes sub-object at +0x48 and chains to base EntityBase destructor (0x0800CF68)."
+    },
+    "0x0801901C": {
+      "name": "ActorEntity_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Constructor for ActorEntity (vtable 0x087C1EA0 at +0x50): calls base EntityBase constructor (0x0800D004) and clears actor state flags at +0x60."
+    },
+    "0x0801A87C": {
+      "name": "EntityArray_DeleteAll",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Iterates EntityArray items[0..count-1], invokes each entity virtual deleting destructor (vtable +0x08), and clears the array."
+    },
+    "0x0801A8B4": {
+      "name": "EntityArray_Remove",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Finds entity pointer in EntityArray items[0..count-1] and removes it via swap-with-last."
+    },
+    "0x0801A904": {
+      "name": "EntityArray_RemoveAt",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Removes EntityArray entry at index by decrementing count and moving items[count] into items[index]."
+    },
+    "0x0801A91C": {
+      "name": "EntityArray_Push",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Appends entity pointer to EntityArray if count < capacity."
+    },
+    "0x0801A93C": {
+      "name": "EntityArray_Clear",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Resets EntityArray count (+0x08) to 0 (6 B byte-matched)."
+    },
+    "0x0801A944": {
+      "name": "EntityArray_Destroy",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Frees EntityArray items[] buffer via operator_delete_array (0x0801EF50) and deletes this if flags & 1."
+    },
+    "0x0801A968": {
+      "name": "EntityArray_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Sets EntityArray capacity, allocates capacity*4 bytes for items[], and calls EntityArray_Clear."
+    },
+    "0x0801AAC4": {
+      "name": "EntityManager_DispatchAll",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Dispatches event/query (0x0801AA38) across both pendingAdd (+0x00) and active (+0x04) EntityArrays."
+    },
+    "0x0801AAE4": {
+      "name": "EntityManager_IsEmpty",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Returns 1 iff both pendingAdd->count == 0 and active->count == 0."
+    },
+    "0x0801AB14": {
+      "name": "EntityList_DispatchCollisions",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Iterates EntityList, queries collision predicate (vtable +0x50), and invokes collision handler (vtable +0x58) when other != self."
+    },
+    "0x0801AB70": {
+      "name": "EntityManager_DeleteAllEntities",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Calls EntityArray_DeleteAll on both pendingAdd (+0x00) and active (+0x04) EntityArrays."
+    },
+    "0x0801AB88": {
+      "name": "EntityList_UpdateActive",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Iterates EntityList, checks active predicate (vtable +0x28), marks list->dirty = 1, and invokes update (vtable +0x20)."
+    },
+    "0x0801ABD4": {
+      "name": "EntityManager_UpdateStride",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Stagger-updates active entities using g_frameCounter (0x0200002C) % stride."
+    },
+    "0x0801AC24": {
+      "name": "EntityManager_Tick",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Runs EntityManager_UpdateStride then flushes pending/dead entities (0x0801A988)."
+    },
+    "0x0801AC38": {
+      "name": "EntityManager_QueueAdd",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Queues an entity into EntityManager->pendingAdd via EntityArray_Push."
+    },
+    "0x0801AC44": {
+      "name": "EntityManager_Destroy",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Deletes all entities, destroys pendingAdd and active EntityArrays, and deletes this if flags & 1."
+    },
+    "0x0801B548": {
+      "name": "Palette_ConvertRgb888ToRgb555",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Converts 24-bit RGB888 palette runs into 15-bit GBA RGB555 entries stored at [this + 0xBC]."
+    },
+    "0x0801E624": {
+      "name": "Irq_SetHandler",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Disables REG_IME, installs callback (or default stub if NULL) into g_irqHandlers[irq], restores REG_IME."
+    },
+    "0x0801E66C": {
+      "name": "Irq_DisableMaster",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Clears REG_IME (0x04000208) to 0 and returns 0."
+    },
+    "0x0801E678": {
+      "name": "Irq_InitTable",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Initializes the GBA IRQ handler table and interrupt master enable."
+    },
+    "0x0801E6B0": {
+      "name": "Irq_DummyHandler",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Empty default IRQ handler stub referenced at 0x0801E6B1 by Irq_InitTable and Irq_SetHandler."
+    },
+    "0x0801E6B4": {
+      "name": "AgbMain",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "C entry point: calls __main, configures REG_WAITCNT (0x04000204), initializes heap (Heap_Init) and IRQs (Irq_InitTable), then enters main (0x08002684)."
+    },
+    "0x0801E77C": {
+      "name": "Heap_Alloc",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Walks circular free-list at g_heapHead (0x020056BC) to allocate a memory block."
+    },
+    "0x0801E8AC": {
+      "name": "Heap_Free",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Engine heap deallocator called by Mem_Free (0x0801EF5C) and operator_delete (0x0801EF68)."
+    },
+    "0x0801E918": {
+      "name": "Heap_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Validates size >= 20, DMA3-clears heap buffer to 0, and initializes circular heap metadata."
+    },
+    "0x0801E9AC": {
+      "name": "FramePacer_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Zeroes g_framePacer (0x020056C8) and its 6-entry callback table, then enables VBlank IRQ."
+    },
+    "0x0801E9FC": {
+      "name": "FramePacer_Shutdown",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Companion to FramePacer_Init; disables VBlank IRQ and clears frame pacing state."
+    },
+    "0x0801EA3C": {
+      "name": "FramePacer_UnregisterCallback",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Clears slot idx in g_framePacer 6-slot VBlank callback table (0x020056D8)."
+    },
+    "0x0801EA50": {
+      "name": "FramePacer_RegisterCallback",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Finds first NULL slot in g_framePacer VBlank callback table (0x020056D8), stores fn, and returns slot index."
+    },
+    "0x0801EA7C": {
+      "name": "Frame_WaitVBlankAndPace",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Calls Bios_VBlankIntrWait (0x0802483C) and paces frame loop against g_framePacer (0x020056C8)."
+    },
+    "0x0801EAE4": {
+      "name": "FramePacer_VBlankIrq",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "VBlank IRQ handler registered by FramePacer_Init: clears REG_IME, acknowledges VBlank in REG_BIOS_IF (0x03007FF8), and invokes all non-NULL callbacks in 0x020056D8."
+    },
+    "0x0801EF50": {
+      "name": "operator_delete_array",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "C++ __builtin_vec_delete wrapper calling Heap_Free (0x0801E8AC); used by EntityArray_Destroy."
+    },
+    "0x0801EF5C": {
+      "name": "Mem_Free",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "C++ operator delete / engine heap deallocator."
+    },
+    "0x0801EF68": {
+      "name": "operator_delete",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "C++ __builtin_delete wrapper calling Heap_Free (0x0801E8AC); invoked by C++ deleting destructors."
+    },
+    "0x0801EF74": {
+      "name": "Mem_Alloc",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "C++ operator new / engine heap allocator."
+    },
+    "0x0801EFD0": {
+      "name": "AtExit_RunHandlers",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Drains g_atexitTable[0..g_atexitCount-1] in LIFO order via _call_via_r0, then tail-calls Exit_Halt (0x08025518)."
+    },
+    "0x0801F008": {
+      "name": "AtExit_Register",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Pushes a cleanup callback onto g_atexitTable (max 32 entries); returns -1 if full."
+    },
+    "0x0801F410": {
+      "name": "gax2_new",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Shin'en GAX Engine v2.35 entry point; asserts 'GAX2_NEW' / 'PARAMS ARG IS NULL' via gax_error if arg0 is NULL."
+    },
+    "0x0801F7EC": {
+      "name": "gax_hw_sound_init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GAX Engine v2.35 DirectSound hardware init (DMA1/DMA2, SOUNDCNT_X, SOUNDBIAS, FIFO_A/FIFO_B)."
+    },
+    "0x0801F8F8": {
+      "name": "gax2_init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Shin'en GAX Engine v2.35 mixer/reverb initializer (asserts 'GAX2_INIT')."
+    },
+    "0x080202B0": {
+      "name": "gax2_jingle",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Shin'en GAX Engine v2.35 jingle playback setup (asserts 'GAX2_JINGLE')."
+    },
+    "0x08020484": {
+      "name": "gax_irq",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Shin'en GAX Engine v2.35 audio IRQ handler (asserts 'GAX_IRQ' on mixing underrun)."
+    },
+    "0x080205B8": {
+      "name": "gax_fx",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Shin'en GAX Engine v2.35 sound effect/speech trigger (asserts 'GAX_FX')."
+    },
+    "0x08020834": {
+      "name": "gax_alloc_fx_channel",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GAX Engine v2.35 FX channel allocator (456 B pure-C byte-matched in src/gax/gax_alloc_fx_channel.c)."
+    },
+    "0x08020BA8": {
+      "name": "gax2_fx",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Shin'en GAX Engine v2.35 FX parameter trigger (asserts 'GAX2_FX')."
+    },
+    "0x08020FE4": {
+      "name": "gax_error",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Noreturn GAX/engine crash screen: renders error strings (r0, r1), waits for Start button, then invokes Bios_SoftReset (svc #0)."
+    },
+    "0x080211B0": {
+      "name": "gax2_new_fx",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Shin'en GAX Engine v2.35 FX parameter struct initializer (asserts 'GAX2_NEW_FX')."
+    },
+    "0x080211E4": {
+      "name": "gax_hw_sound_stop",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GAX Engine v2.35 DirectSound shutdown: clears active flag, disables channels in SOUNDCNT_H, stops DMA1/DMA2."
+    },
+    "0x0802393C": {
+      "name": "gax_mix_block",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GAX sound engine block mixer; uses an sp-swap burst copy (mov sb, sp; pop/push {r3..r6}; mov sp, sb) to copy 80-byte audio frames."
+    },
+    "0x080240D4": {
+      "name": "gax_mix_add_sample",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GAX inline-ARM resampled s8->s16 additive sample mixer loop."
+    },
+    "0x08024118": {
+      "name": "gax_gsm_lpc_synth",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GAX inline-ARM GSM/LPC synthesis filter with 8-bit saturation."
+    },
+    "0x08024310": {
+      "name": "gax_mix_arm_mode0",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "GAX ROM ARM audio mixer helper 0."
+    },
+    "0x08024354": {
+      "name": "gax_mix_arm_mode1",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "GAX ROM ARM audio mixer helper 1 using PC-relative lookup table."
+    },
+    "0x0802441C": {
+      "name": "gax_mix_arm_mode2",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "GAX ROM ARM audio mixer helper 2."
+    },
+    "0x080244F8": {
+      "name": "gax_mix_channel_arm",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "GAX 3-mode ROM ARM audio channel mixer with PC-relative switch table."
+    },
+    "0x08024630": {
+      "name": "gax_umull_hi",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "GAX ARM umull helper returning high 32 bits of 32x32 unsigned product."
+    },
+    "0x08024644": {
+      "name": "gax_mix_4ch",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "GAX IWRAM-relocated 4-channel self-modifying ARM mixer template (268 B byte-matched in src/gax/gax_mix_4ch.c)."
+    },
+    "0x08024750": {
+      "name": "gax_mix_2ch",
+      "mode": "arm",
+      "confidence": "high",
+      "notes": "GAX IWRAM-relocated 2-channel ARM mixer template (184 B byte-matched in src/gax/gax_mix_2ch.c)."
+    },
+    "0x08024808": {
+      "name": "Bios_BgAffineSet",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GBA BIOS SWI 0x0E wrapper."
+    },
+    "0x0802480C": {
+      "name": "Bios_CpuFastSet",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GBA BIOS SWI 0x0C wrapper."
+    },
+    "0x08024810": {
+      "name": "Bios_CpuSet",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GBA BIOS SWI 0x0B wrapper."
+    },
+    "0x08024814": {
+      "name": "Bios_Div",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GBA BIOS SWI 0x06 wrapper."
+    },
+    "0x08024818": {
+      "name": "Bios_LZ77UnCompVram",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GBA BIOS SWI 0x12 wrapper."
+    },
+    "0x0802481C": {
+      "name": "Bios_LZ77UnCompWram",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GBA BIOS SWI 0x11 wrapper."
+    },
+    "0x08024820": {
+      "name": "Bios_RLUnCompVram",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GBA BIOS SWI 0x15 wrapper."
+    },
+    "0x08024824": {
+      "name": "Bios_RLUnCompWram",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GBA BIOS SWI 0x14 wrapper."
+    },
+    "0x08024828": {
+      "name": "Bios_SoundBiasOff",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Calls GBA BIOS SWI 0x19 (SoundBias) with r0 = 0."
+    },
+    "0x08024830": {
+      "name": "Bios_SoundBiasOn",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Calls GBA BIOS SWI 0x19 (SoundBias) with r0 = 1."
+    },
+    "0x08024838": {
+      "name": "Bios_Sqrt",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GBA BIOS SWI 0x08 wrapper."
+    },
+    "0x0802483C": {
+      "name": "Bios_VBlankIntrWait",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GBA BIOS SWI 0x05 wrapper (sets r2 = 0, swi 5)."
+    },
+    "0x080249BC": {
+      "name": "Eeprom_DmaTransfer",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Configures REG_WAITCNT and performs a 16-bit DMA3 transfer to/from GBA EEPROM (0x0D000000)."
+    },
+    "0x08024A3C": {
+      "name": "Eeprom_ReadBlock",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Sends 6/14-bit EEPROM read request and reads 64-bit block via Eeprom_DmaTransfer."
+    },
+    "0x08024AEC": {
+      "name": "Eeprom_WriteBlock",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Sends 6/14-bit EEPROM write bitstream + 64 data bits via Eeprom_DmaTransfer and polls 0x0D000000 bit 0 for ready."
+    },
+    "0x08024BC8": {
+      "name": "Eeprom_VerifyBlock",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Reads back an EEPROM block and verifies all 8 bytes match expected data."
+    },
+    "0x08024C20": {
+      "name": "Eeprom_WriteAndVerify",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Writes and verifies an EEPROM block with up to 3 attempts via Eeprom_WriteBlock and Eeprom_VerifyBlock."
+    },
+    "0x08024C88": {
+      "name": "__do_global_ctors",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GCC C++ startup routine; invokes all 7 constructors in __CTOR_LIST__ (0x08025520) via _call_via_r0."
+    },
+    "0x08024CD4": {
+      "name": "__main",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "GCC 2.9 global C++ constructor guard invoking __do_global_ctors (0x08024C88) once."
+    },
+    "0x080251C4": {
+      "name": "memcpy",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "newlib/agbcc libc memcpy."
+    },
+    "0x08025224": {
+      "name": "memset",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "newlib/agbcc libc memset."
+    },
+    "0x080252A0": {
+      "name": "MotionAxis_Configure",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "5-argument helper configuring (vel, accel, maxVel, flip) on a character motion axis."
+    },
+    "0x080253FC": {
+      "name": "Rect_Init",
+      "mode": "thumb",
+      "confidence": "high",
+      "notes": "Initializes 4 consecutive 32-bit fields (r1, r2, r3, arg5) into dst pointer r0."
+    }
+  },
+  "globals": {
+    "0x0200002C": {
+      "name": "g_frameCounter",
+      "type": "u32",
+      "confidence": "high",
+      "notes": "Monotonic gameplay frame counter used by EntityManager_UpdateStride and timers."
+    },
+    "0x0200005C": {
+      "name": "g_cheatManager",
+      "type": "CheatManager*",
+      "confidence": "high",
+      "notes": "Global pointer to CheatManager singleton (initialized by CheatManager_Init at 0x08004354)."
+    },
+    "0x020000A4": {
+      "name": "g_saveProfile",
+      "type": "SaveProfile*",
+      "confidence": "high",
+      "notes": "Global pointer to active save/unlock profile; byte +0x00 is unlock bitmask (0x01=Director's Cut, 0x02=Time Challenge, 0x04=Classic, 0x08=Fury, 0x10=Bruce '73, 0x20=Dragon, 0x40=Gold, 0x80=Gallery), +0x10=mode, +0x14=outfit."
+    },
+    "0x020000AC": {
+      "name": "g_player",
+      "type": "Player*",
+      "confidence": "high",
+      "notes": "Global pointer to the active Player entity (camera, HUD, enemy targeting, level triggers)."
+    },
+    "0x020000E8": {
+      "name": "g_soundManager",
+      "type": "SoundManager*",
+      "confidence": "high",
+      "notes": "Global pointer to the game sound manager passed to Sound_PlaySfx (0x0800A514)."
+    },
+    "0x02000100": {
+      "name": "g_cameraViewportRect",
+      "type": "Rect*",
+      "confidence": "high",
+      "notes": "Pointer to current camera viewport Rect used by Entity_IsOnScreen (0x0800CEEC)."
+    },
+    "0x02000130": {
+      "name": "g_atexitCount",
+      "type": "int",
+      "confidence": "high",
+      "notes": "Number of registered handlers in g_atexitTable."
+    },
+    "0x0200015C": {
+      "name": "g_keysHeld",
+      "type": "u32",
+      "confidence": "high",
+      "notes": "Bitmask of currently held GBA buttons (inverted REG_KEYINPUT)."
+    },
+    "0x02000160": {
+      "name": "g_keysPressed",
+      "type": "u32",
+      "confidence": "high",
+      "notes": "Bitmask of buttons newly pressed on the current frame."
+    },
+    "0x02000564": {
+      "name": "g_blendRegsBuffer",
+      "type": "BlendRegsBuffer",
+      "confidence": "high",
+      "notes": "Shadow buffer for REG_BLDCNT (+0x00), REG_BLDALPHA (+0x02), and REG_BLDY (+0x04), flushed by Gfx_FlushBlendRegs (0x0800292C)."
+    },
+    "0x020056BC": {
+      "name": "g_heapHead",
+      "type": "void*",
+      "confidence": "high",
+      "notes": "Pointer to circular engine heap free-list header used by Heap_Init/Heap_Alloc/Heap_Free."
+    },
+    "0x020056C8": {
+      "name": "g_framePacer",
+      "type": "FramePacer",
+      "confidence": "high",
+      "notes": "Frame pacing state read/updated by Frame_WaitVBlankAndPace (0x0801EA7C): current (+0x00), target (+0x04), step (+0x08), enabled (+0x0C)."
+    },
+    "0x020056F0": {
+      "name": "g_atexitTable",
+      "type": "void (*[32])(void)",
+      "confidence": "high",
+      "notes": "LIFO table of up to 32 atexit() callbacks."
+    },
+    "0x02005784": {
+      "name": "g_gaxCtx",
+      "type": "GaxCtx*",
+      "confidence": "high",
+      "notes": "Global pointer to Shin'en GAX Engine v2.35 runtime context struct."
+    },
+    "0x03001010": {
+      "name": "g_irqHandlers",
+      "type": "void (*[14])(void)",
+      "confidence": "high",
+      "notes": "14-entry GBA IRQ handler table copied at startup from 0x087C3530 and dispatched by Irq_Dispatch."
+    },
+    "0x08025520": {
+      "name": "__CTOR_LIST__",
+      "type": "void (*const [9])(void)",
+      "confidence": "high",
+      "notes": "GCC C++ global constructor list (count=7, entries 0x080034E1..0x0801D8B9, NULL-terminated)."
+    },
+    "0x08028944": {
+      "name": "g_stringTable",
+      "type": "const char *const []",
+      "confidence": "high",
+      "notes": "ROM pointer table of UI/dialogue strings indexed 1-based via 0x08028940 by StringTable_Get (0x08002948)."
+    },
+    "0x08028C98": {
+      "name": "g_cheatCodeStrings",
+      "type": "const char[14][8]",
+      "confidence": "high",
+      "notes": "14 7-character button sequences ('aaaaaaa', 'bbaaaaa', 'rlrlrlr', 'rrrrrrr', 'udlrudl', 'RuRuRuR', 'uRsRuss', 'uduRuds', 'rddRRsl', 'rudRusl', 'ruuRRsl', 'urdRRsl', 'ddRRuus', 'dudRRsl') registered by CheatManager_Init (0x08004354)."
+    },
+    "0x08028D08": {
+      "name": "g_bossArchetypeTable",
+      "type": "const EnemyArchetype *const [8]",
+      "confidence": "high",
+      "notes": "8-entry pointer table of boss archetype structs in EWRAM (7 unique bosses: 0x020010F0, 0x02000D6C, 0x02000A9C, 0x02000934, 0x02000C04, 0x02000880, 0x020007CC)."
+    }
+  },
+  "classes": {
+    "EntityBase": {
+      "vtable_region": "0x087C0CF8",
+      "vptr_offset": "0x50",
+      "confidence": "high",
+      "notes": "Primary gameplay entity/actor C++ hierarchy (GCC 2.9 8-byte vtable entries). Known virtual slots: +0x20/+0x28 update/active checks (used by 0x0801AB88), +0x30 GetBoundingBox(Rect* out) (used by 0x08018E94), +0x38 GetPosition/Offset (used by 0x0800CE74), +0x50/+0x58 collision/interaction callbacks (used by 0x0801AB14)."
+    },
+    "UIElementBase": {
+      "vtable_region": "0x087C0938",
+      "vptr_offset": "0x1C",
+      "confidence": "high",
+      "notes": "UI/screen component C++ hierarchy (GCC 2.9 vtables at 0x087C0938..0x087C0C58). Container registers children via 0x08000698 (calls vtable slot +0x08 OnAttach(parent) and appends to parent->children[parent->count++])."
+    },
+    "Font": {
+      "confidence": "high",
+      "fields": {
+        "0x110": "int lineHeight"
+      },
+      "notes": "Text font descriptor used by Font_MeasureTextHeight (0x0800B25C)."
+    },
+    "FramePacer": {
+      "confidence": "high",
+      "fields": {
+        "0x00": "volatile u32 vblankCount",
+        "0x04": "u32 nextTarget",
+        "0x08": "u32 frameStep",
+        "0x0C": "u8 enabled"
+      },
+      "notes": "Singleton at 0x020056C8 used by Frame_WaitVBlankAndPace (0x0801EA7C)."
+    },
+    "EntityList": {
+      "confidence": "high",
+      "fields": {
+        "0x00": "EntityArray *array",
+        "0x08": "u8 dirty"
+      },
+      "notes": "Container of EntityBase* pointers iterated by EntityList_DispatchCollisions (0x0801AB14) and EntityList_UpdateActive (0x0801AB88). array->items at +0x04, array->count at +0x08."
+    },
+    "DmaQueue": {
+      "confidence": "high",
+      "fields": {
+        "0x0000": "DmaTransfer entries[...]",
+        "0x2000": "u32 count"
+      },
+      "notes": "DMA transfer queue populated by DmaQueue_Enqueue (0x08004964); each entry is 16 bytes (src, dst, count, mode)."
+    }
+  }
+}
