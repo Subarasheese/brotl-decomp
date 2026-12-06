@@ -1,4 +1,4 @@
-# Bruce Lee — Return of the Legend (USA)
+# Bruce Lee — Return of the Legend decomp
 
 ![C-Equivalent](https://img.shields.io/badge/C--equivalent-100%25-brightgreen?style=flat-square)
 ![Byte-Matched](https://img.shields.io/badge/byte--matched-9.88%25%20(175%2F1771)-blue?style=flat-square)
